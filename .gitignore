@@ -1,0 +1,10 @@
+node_modules/
+.next/
+.npm-cache/
+.playwright/
+next-env.d.ts
+*.tsbuildinfo
+/data/*
+!/data/CATATAN_SESI.md
+.env*
+!.env.example
