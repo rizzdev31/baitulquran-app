@@ -11,6 +11,11 @@ globalThis.fetch = async (input, options) => {
   const basic = Buffer.from(`${process.env.XENDIT_SECRET_KEY}:`).toString('base64');
   assert.equal(new Headers(options.headers).get('authorization'), `Basic ${basic}`);
   assert.equal(invoice.currency, 'IDR');
+  if (invoice.amount === 59_000_000) {
+    assert.deepEqual(invoice.payment_methods, ['BJB']);
+  } else {
+    assert.equal(invoice.payment_methods, undefined);
+  }
   assert.equal(invoice.invoice_duration, 3600);
   assert.equal(invoice.should_send_email, false);
   assert.match(invoice.external_id, /^BQI-[a-f0-9-]{36}$/);

@@ -38,7 +38,7 @@ export function LandingPageClient({ initialCampaigns }: LandingPageClientProps) 
     setActiveCategory(category);
     const section = document.getElementById('program-donasi');
     if (section) {
-      section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      section.scrollIntoView({ block: 'start' });
     }
   };
 

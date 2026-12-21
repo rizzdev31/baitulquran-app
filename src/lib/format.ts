@@ -1,5 +1,10 @@
 export const MIN_DONATION_AMOUNT = 10_000;
 
+// Standard same-bank and interbank limits published by Xendit's Indonesia Help Center.
+export function offerBjbForLargeDonation(amount: number) {
+  return amount > 50_000_000 && amount <= 2_000_000_000;
+}
+
 export function formatRupiah(amount: number, withPrefix = true): string {
   const safeAmount = Number.isFinite(amount) ? Math.max(0, Math.floor(amount)) : 0;
   const formatted = new Intl.NumberFormat('id-ID').format(safeAmount);

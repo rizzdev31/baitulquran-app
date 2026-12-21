@@ -1,5 +1,6 @@
 'use client';
 
+import { revealOnScroll } from '@/components/revealOnScroll';
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -73,13 +74,6 @@ export function DonationDetailClient({
       }
     } catch {
       // Pengguna membatalkan dialog share
-    }
-  };
-
-  const scrollToForm = () => {
-    const el = document.getElementById('form-donasi');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   };
 
@@ -193,12 +187,12 @@ export function DonationDetailClient({
           </div>
 
           <aside className="lg:sticky lg:top-20 lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1">
-            <DonationFormCard campaignSlug={campaign.slug} />
+            <DonationFormCard campaignSlug={campaign.slug} campaignTitle={campaign.title} />
           </aside>
 
           <div className="space-y-5 lg:col-span-7 lg:col-start-1 lg:row-start-2">
             {/* Deskripsi Campaign (Expandable) */}
-            <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs sm:p-6">
+            <section ref={revealOnScroll} className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs sm:p-6">
               <h2 className="text-base font-bold text-[#0F2747]">
                 Deskripsi Campaign
               </h2>
@@ -236,7 +230,7 @@ export function DonationDetailClient({
             </section>
 
             {/* Kabar Terbaru */}
-            <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs sm:p-6">
+            <section ref={revealOnScroll} className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs sm:p-6">
               <div className="flex items-center gap-2">
                 <Bell className="h-4 w-4 text-[#1554A8]" />
                 <h2 className="text-base font-bold text-[#0F2747]">
@@ -289,8 +283,8 @@ export function DonationDetailClient({
             </p>
           </div>
           <button
-            type="button"
-            onClick={scrollToForm}
+            type="submit"
+            form="form-donasi"
             className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#1554A8] px-5 py-3 text-sm font-bold text-white shadow-sm active:scale-[0.98]"
           >
             <Heart className="h-4 w-4 fill-current" />

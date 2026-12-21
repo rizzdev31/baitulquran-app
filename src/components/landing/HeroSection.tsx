@@ -1,3 +1,4 @@
+import { revealLandingOnScroll } from '@/components/revealOnScroll';
 import React from 'react';
 import Link from 'next/link';
 import type { Campaign } from '@/types/donation';
@@ -38,7 +39,7 @@ export function HeroSection({ campaign }: { campaign: Campaign }) {
       <div className="relative mx-auto max-w-7xl px-4 pb-24 pt-12 sm:px-6 lg:px-8 lg:pb-28 lg:pt-20">
         <div className="grid items-center gap-10 lg:grid-cols-12">
           {/* Left Copy */}
-          <div className="lg:col-span-7">
+          <div className="hero-copy lg:col-span-7">
             <span className="inline-flex items-center gap-2 rounded-full bg-white/90 px-3.5 py-1 text-xs font-semibold text-[#1554A8] shadow-xs ring-1 ring-[#1554A8]/15">
               #BergerakUntukKebaikan
             </span>
@@ -83,7 +84,7 @@ export function HeroSection({ campaign }: { campaign: Campaign }) {
           </div>
 
           {/* Right Floating Pillars Card */}
-          <div className="lg:col-span-5 lg:justify-self-end">
+          <div ref={revealLandingOnScroll} className="lg:col-span-5 lg:justify-self-end">
             <div className="w-full max-w-sm rounded-2xl border border-white/70 bg-white/95 p-6 shadow-xl shadow-slate-900/10 backdrop-blur-md">
               <p className="text-xs font-bold uppercase tracking-wider text-[#1554A8]">
                 Pilar Program Kami

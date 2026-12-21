@@ -1,3 +1,4 @@
+import qurbanPhoto from '@/assets/qurban-pelosok-negeri.webp';
 import type {
   CampaignContent,
   NewsArticle,
@@ -110,8 +111,7 @@ export const CAMPAIGN_CONTENT: CampaignContent[] = [
     title: 'Tabungan Qurban Pelosok Negeri',
     category: 'Qurban',
     badgeLabel: 'QURBAN',
-    imageUrl:
-      'https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=1200&q=80',
+    imageUrl: qurbanPhoto.src,
     targetAmount: 60_000_000,
     daysLeft: 95,
     shortSummary:

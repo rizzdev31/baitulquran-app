@@ -1,5 +1,6 @@
 'use client';
 
+import { revealOnScroll } from '@/components/revealOnScroll';
 import React, { useState } from 'react';
 import { Heart, Quote } from 'lucide-react';
 import type { DonorRecord } from '@/types/donation';
@@ -31,7 +32,7 @@ export function DonorPrayerList({
       id="riwayat-donasi"
       className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs sm:p-6"
     >
-      <div className="flex items-center justify-between gap-2">
+      <div ref={revealOnScroll} className="flex items-center justify-between gap-2">
         <div>
           <h2 className="text-base font-bold text-[#0F2747]">
             Riwayat Donasi & Doa
@@ -62,7 +63,7 @@ export function DonorPrayerList({
             const avatarColor = AVATAR_COLORS[idx % AVATAR_COLORS.length];
 
             return (
-              <li key={donor.id} className="py-4 first:pt-0 last:pb-0">
+              <li ref={revealOnScroll} key={donor.id} className="py-4 first:pt-0 last:pb-0">
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex min-w-0 items-center gap-3">
                     <div

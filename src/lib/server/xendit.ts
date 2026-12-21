@@ -37,6 +37,7 @@ export async function createInvoice(
     body: JSON.stringify({
       external_id: reference,
       amount: donation.amount,
+      payment_methods: donation.payment_method ? [donation.payment_method] : undefined,
       currency: 'IDR',
       description: `Demo Donasi Baitul Quran Indonesia - ${campaignTitle}`,
       invoice_duration: 3600,

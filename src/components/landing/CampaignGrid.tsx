@@ -1,5 +1,6 @@
 'use client';
 
+import { revealLandingOnScroll } from '@/components/revealOnScroll';
 import React from 'react';
 import Link from 'next/link';
 import {
@@ -29,7 +30,7 @@ export function CampaignGrid({
   return (
     <section id="program-donasi" className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
       {/* Header */}
-      <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+      <div ref={revealLandingOnScroll} className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
         <div>
           <h2 className="text-2xl font-extrabold tracking-tight text-[#0F2747] sm:text-3xl">
             Bantu Saudara Kita
@@ -74,7 +75,7 @@ export function CampaignGrid({
           </button>
         </div>
       ) : (
-        <div className="mt-7 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="reveal-grid mt-7 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {campaigns.map((campaign) => {
             const { visualPercentage, formattedPercentage } = calculateProgress(
               campaign.collectedAmount,
@@ -83,6 +84,7 @@ export function CampaignGrid({
 
             return (
               <article
+                ref={revealLandingOnScroll}
                 key={campaign.id}
                 className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs transition duration-200 hover:-translate-y-1 hover:shadow-lg"
               >
@@ -164,7 +166,7 @@ export function CampaignGrid({
       )}
 
       {/* Mid Banner CTA (Meniru blok biru aksen pada referensi) */}
-      <div className="mt-12 overflow-hidden rounded-2xl bg-gradient-to-r from-[#1554A8] to-[#0F3A78] p-6 text-white shadow-md sm:p-8">
+      <div ref={revealLandingOnScroll} className="mt-12 overflow-hidden rounded-2xl bg-gradient-to-r from-[#1554A8] to-[#0F3A78] p-6 text-white shadow-md sm:p-8">
         <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-center">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wider text-sky-200">

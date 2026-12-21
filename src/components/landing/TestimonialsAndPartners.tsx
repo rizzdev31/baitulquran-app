@@ -1,3 +1,4 @@
+import { revealLandingOnScroll } from '@/components/revealOnScroll';
 import React from 'react';
 import { Quote } from 'lucide-react';
 import { MEDIA_PARTNERS, MOCK_TESTIMONIALS } from '@/data/campaignContent';
@@ -14,16 +15,17 @@ export function TestimonialsAndPartners() {
       {/* Testimonials */}
       <section id="testimoni" className="bg-[#F4F7FB] pb-16 pt-4">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl font-extrabold text-[#0F2747]">
+          <h2 ref={revealLandingOnScroll} className="text-2xl font-extrabold text-[#0F2747]">
             Pengalaman Bersama Baitul Quran
           </h2>
-          <p className="mt-1 text-sm text-slate-600">
+          <p ref={revealLandingOnScroll} className="mt-1 text-sm text-slate-600">
             Cerita nyata dari penerima manfaat, donatur, dan mitra kebaikan.
           </p>
 
-          <div className="mt-7 grid gap-6 md:grid-cols-3">
+          <div className="reveal-grid mt-7 grid gap-6 md:grid-cols-3">
             {MOCK_TESTIMONIALS.map((item) => (
               <div
+                ref={revealLandingOnScroll}
                 key={item.id}
                 className="flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs"
               >
@@ -59,14 +61,14 @@ export function TestimonialsAndPartners() {
       {/* Mitra Kolaborasi */}
       <section className="bg-white py-14">
         <div className="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
-          <h2 className="text-xl font-extrabold text-[#0F2747] sm:text-2xl">
+          <h2 ref={revealLandingOnScroll} className="text-xl font-extrabold text-[#0F2747] sm:text-2xl">
             Mitra Kolaborasi & Media
           </h2>
-          <p className="mt-1 text-xs font-semibold uppercase tracking-widest text-slate-400">
+          <p ref={revealLandingOnScroll} className="mt-1 text-xs font-semibold uppercase tracking-widest text-slate-400">
             Dipercaya dan Diliput Berbagai Media Nasional
           </p>
 
-          <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-8">
+          <div ref={revealLandingOnScroll} className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-8">
             {MEDIA_PARTNERS.map((partner) => (
               <div
                 key={partner}

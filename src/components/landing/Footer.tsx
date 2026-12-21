@@ -1,3 +1,4 @@
+import { revealLandingOnScroll } from '@/components/revealOnScroll';
 import React from 'react';
 import Link from 'next/link';
 import { Mail, MapPin, Phone } from 'lucide-react';
@@ -9,7 +10,7 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-5">
           {/* Brand Info */}
-          <div className="lg:col-span-2">
+          <div ref={revealLandingOnScroll} className="lg:col-span-2">
             <BrandLogo className="w-29 rounded-md bg-white" />
             <p className="mt-2 text-xs text-slate-400">Lembaga Filantropi & Pendidikan</p>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-300">
@@ -19,7 +20,7 @@ export function Footer() {
           </div>
 
           {/* Tentang Kami */}
-          <div>
+          <div ref={revealLandingOnScroll}>
             <h3 className="text-sm font-bold text-white">Tentang Kami</h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li><a href="#beranda" className="hover:text-white">Profil Lembaga</a></li>
@@ -30,7 +31,7 @@ export function Footer() {
           </div>
 
           {/* Program */}
-          <div>
+          <div ref={revealLandingOnScroll}>
             <h3 className="text-sm font-bold text-white">Program Utama</h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
@@ -57,7 +58,7 @@ export function Footer() {
           </div>
 
           {/* Kontak */}
-          <div>
+          <div ref={revealLandingOnScroll}>
             <h3 className="text-sm font-bold text-white">Kontak Kami</h3>
             <ul className="mt-4 space-y-3 text-sm">
               <li className="flex items-start gap-2.5">

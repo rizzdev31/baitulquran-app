@@ -109,6 +109,9 @@ test('alur donasi SQLite dan Xendit Invoice v2', async (t) => {
   assert.equal((await request('/api/donations?limit=-1')).code, 400);
   assert.deepEqual((await request('/api/donations')).body, []);
   assert.equal((await post('/api/donations', { ...anonymous, amount: 9999 })).code, 400);
+  assert.equal((await post('/api/donations', { ...anonymous, amount: 59_000_000, payment_method: 'BJB' })).code, 201);
+  assert.equal((await post('/api/donations', { ...anonymous, amount: 59_000_001 })).code, 201);
+  assert.equal((await post('/api/donations', { ...anonymous, amount: 2_000_000_001, payment_method: 'BJB' })).code, 400);
   assert.equal((await post('/api/donations', { amount: 10_000, is_anonymous: true })).code, 400);
   assert.equal((await post('/api/donations', { ...anonymous, campaign_slug: 'tidak-ada' })).code, 404);
   assert.equal((await post('/api/demo/reset', {}, { 'x-demo-key': 'incorrect' })).code, 401);

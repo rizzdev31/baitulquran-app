@@ -10,7 +10,7 @@ services:
       XENDIT_WEBHOOK_TOKEN: ${XENDIT_WEBHOOK_TOKEN:-}
       DEMO_RESET_KEY: ${DEMO_RESET_KEY:-}
     ports:
-      - '127.0.0.1:3000:3000'
+      - '${APP_BIND_ADDRESS:-127.0.0.1}:${APP_PORT:-3000}:3000'
     volumes:
       - ./data:/app/data
     healthcheck:

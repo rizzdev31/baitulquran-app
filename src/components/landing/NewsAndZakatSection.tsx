@@ -1,5 +1,6 @@
 'use client';
 
+import { revealLandingOnScroll } from '@/components/revealOnScroll';
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
 import {
@@ -33,7 +34,7 @@ export function NewsAndZakatSection() {
         <div className="grid gap-8 lg:grid-cols-12">
           {/* Left: Kabar dari Lapangan */}
           <div className="lg:col-span-8">
-            <div className="flex flex-wrap items-end justify-between gap-2">
+            <div ref={revealLandingOnScroll} className="flex flex-wrap items-end justify-between gap-2">
               <div>
                 <h2 className="text-2xl font-extrabold text-[#0F2747]">
                   Kabar dari Lapangan
@@ -51,9 +52,10 @@ export function NewsAndZakatSection() {
               </a>
             </div>
 
-            <div className="mt-6 grid gap-5 sm:grid-cols-3">
+            <div className="reveal-grid mt-6 grid gap-5 sm:grid-cols-3">
               {MOCK_NEWS.map((article) => (
                 <article
+                  ref={revealLandingOnScroll}
                   key={article.id}
                   className="flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs transition hover:shadow-md"
                 >
@@ -93,7 +95,7 @@ export function NewsAndZakatSection() {
           {/* Right: Widget Kalkulator Zakat + Media Sosial */}
           <div id="kalkulator-zakat" className="flex flex-col gap-5 lg:col-span-4">
             {/* Kalkulator Zakat Card */}
-            <div className="rounded-2xl bg-gradient-to-br from-[#1554A8] to-[#0E3F83] p-6 text-white shadow-md">
+            <div ref={revealLandingOnScroll} className="rounded-2xl bg-gradient-to-br from-[#1554A8] to-[#0E3F83] p-6 text-white shadow-md">
               <div className="flex items-center gap-2">
                 <Calculator className="h-5 w-5 text-sky-200" />
                 <h3 className="text-lg font-bold">Hitung & Tunaikan Zakatmu</h3>
@@ -150,7 +152,7 @@ export function NewsAndZakatSection() {
             </div>
 
             {/* Social Media Card */}
-            <div className="rounded-2xl bg-[#0F2747] p-6 text-white shadow-md">
+            <div ref={revealLandingOnScroll} className="rounded-2xl bg-[#0F2747] p-6 text-white shadow-md">
               <h3 className="text-base font-bold">Lebih Dekat dengan Baitul Quran</h3>
               <p className="mt-1 text-xs text-slate-300">
                 Ikuti laporan penyaluran dan inspirasi kebaikan harian kami.

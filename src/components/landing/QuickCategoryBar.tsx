@@ -1,5 +1,6 @@
 'use client';
 
+import { revealLandingOnScroll } from '@/components/revealOnScroll';
 import React from 'react';
 import {
   Coins,
@@ -36,7 +37,7 @@ export function QuickCategoryBar({
 }: QuickCategoryBarProps) {
   return (
     <div className="relative z-20 mx-auto -mt-12 max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-lg shadow-slate-900/5 sm:p-5">
+      <div ref={revealLandingOnScroll} className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-lg shadow-slate-900/5 sm:p-5">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           {/* Heading */}
           <div className="shrink-0">

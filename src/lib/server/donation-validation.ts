@@ -1,6 +1,6 @@
 import 'server-only';
 import { z } from 'zod';
-import { MIN_DONATION_AMOUNT, isDonationPhone } from '@/lib/format';
+import { MIN_DONATION_AMOUNT, isDonationPhone, offerBjbForLargeDonation } from '@/lib/format';
 
 export const DEFAULT_CAMPAIGN_SLUG = 'pray-for-padang';
 export const campaignSlug = z.string().max(100).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
@@ -14,7 +14,11 @@ export const donationInput = z.object({
   donor_email: z.string().trim().max(254).pipe(z.email({ error: 'Alamat email tidak valid.' })).nullish(),
   donor_phone: z.string().trim().max(30).refine(isDonationPhone, 'Nomor WhatsApp tidak valid.').nullish(),
   amount: z.number().int().min(MIN_DONATION_AMOUNT, 'Nominal donasi minimal Rp 10.000.'),
+  payment_method: z.literal('BJB').optional(),
   message: optionalText(280),
+}).refine((data) => !data.payment_method || offerBjbForLargeDonation(data.amount), {
+  path: ['payment_method'],
+  message: 'Gunakan pilihan metode di halaman Xendit untuk nominal ini.',
 }).refine((data) => data.is_anonymous || data.donor_name.length >= 2, {
   path: ['donor_name'],
   message: 'Masukkan nama minimal 2 karakter atau pilih donasi anonim.',
